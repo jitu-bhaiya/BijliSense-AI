@@ -56,3 +56,4 @@ Configure runtime secrets in your deployment environment (see `.env.example`):
 - **Indicative State Slabs**: Domestic tariff schedules vary by urban/rural category, sanctioned load kW, and seasonal fuel adjustments (FPPCA/FAC). Always verify final payable charges against your official DISCOM bill.
 - **Indicative Solar Estimates**: Rooftop capacity, generation, and PM Surya Ghar subsidy amounts are planning estimates subject to site shading inspection, DCR panel rules, and DISCOM net-metering approval via `pmsuryaghar.gov.in`.
 - **OTP Delivery Preview**: In development/preview without an external SMS/email gateway, OTP codes are returned in preview mode for testing.
+# BijliSense-AI
