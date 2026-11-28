@@ -1,0 +1,6 @@
+{
+  "name": "BijliSense AI",
+  "description": "Smart Energy Decisions for Every Indian Household. Analyze electricity bills, uncover wastage, get bilingual AI guidance in Hindi and English, and explore rooftop solar savings.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

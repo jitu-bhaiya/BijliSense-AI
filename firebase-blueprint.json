@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "UserCloudProfile": {
+      "title": "UserCloudProfile",
+      "description": "Cloud-synced BijliSense AI household profile linked to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "state": { "type": "string" },
+        "city": { "type": "string" },
+        "electricityProvider": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "SavedEnergyNote": {
+      "title": "SavedEnergyNote",
+      "description": "User-saved energy insight, solar note, voice transcript, or map place bookmark.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["bill_insight", "solar_plan", "voice_note", "media_studio", "map_place"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "summary", "category", "createdAt"]
+    },
+    "GameHighScore": {
+      "title": "GameHighScore",
+      "description": "Saved score record from the BijliGrid Rush energy-balancing game.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "playerName": { "type": "string" },
+        "score": { "type": "number" },
+        "waveReached": { "type": "number" },
+        "unitsSavedKwh": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerName", "score", "waveReached", "unitsSavedKwh", "createdAt"]
+    },
+    "MediaCreationMeta": {
+      "title": "MediaCreationMeta",
+      "description": "Metadata log for user-generated images, videos, music, and audio transcriptions in AI Media Studio.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["image", "video", "music", "transcript"] },
+        "prompt": { "type": "string" },
+        "model": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "mediaType", "prompt", "model", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserCloudProfile" },
+      "description": "Private household profile document owned by userId."
+    },
+    "/users/{userId}/energyNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedEnergyNote" },
+      "description": "Private saved energy notes and bookmarks owned by userId."
+    },
+    "/users/{userId}/gameScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameHighScore" },
+      "description": "Private game score history owned by userId."
+    },
+    "/users/{userId}/mediaCreations/{creationId}": {
+      "schema": { "$ref": "#/entities/MediaCreationMeta" },
+      "description": "Private AI Media Studio creation metadata owned by userId."
+    }
+  }
+}
